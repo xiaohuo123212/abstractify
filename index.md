@@ -10,6 +10,7 @@ title: Abstractify
 
 ## 读
 
+- [为什么是 C：其他方案为什么不够通用](why-c-alternatives.md)
 - [第一章 二进制](ch01-binary.md)
 - [第二章 汇编](ch02-assembly.md)
   - [汇编里的子程序](ch02-subroutines.md)
@@ -29,6 +30,8 @@ title: Abstractify
 
 ## 计划与状态
 
+- [丛书结构](SERIES.md)
+- [来源与标注](SOURCES.md)
 - [路线图](ROADMAP.md)
 - [章-节计划](CURRICULUM.md)
 - [语言特性清单](LANGUAGE-FEATURES.md)

@@ -139,17 +139,8 @@ Stage 09 的完整代码在 [`stages/09-control`](../samples/ch3/stages/09-contr
 
 C 用 `switch` 把“多路相等跳转”压成一张表；用 `break` 把“跳出这张表”压成一个词；用 `goto` 把“显式 `jmp`”压成标签跳转。跳转表还是比较链由编译器选，C 只保证“该走哪条”。
 
-## WG14 为什么这么定
+## 规则出处
 
-问题：多路分支在系统代码里很常见；如果只有 `if/else`，代码长、比较多；如果引入新的“模式匹配”语法，又要改语义/实现。
-
-WG14 的选择：
-
-- `switch` 只接受整数表达式，`case` 必须是整数常量表达式；这样可以直接映射到比较/跳转表，不用运行时类型判断。
-- 默认 fallthrough，而不是默认 `break`；这样多个 `case` 可以共用代码，生成器也好写；代价是忘 `break` 的 bug。
-- `default` 可选；没有匹配又不写 `default`，就什么都不做。
-- `goto` 保留；C 没有析构/异常，统一 cleanup 需要它；标准只限制“不能跳到别的函数/变长数组作用域内”，不禁止使用。
-
-代价是 `switch` 容易漏 `break`、`goto` 容易写乱；好处是贴近机器、零运行时开销、能生成跳转表。C++ 后来用 `enum class`、`[[fallthrough]]`、RAII 缓解这些问题，但没有删掉 `switch`/`goto`。
+`switch`/`case`/`default`/fallthrough 的语义见 C17 6.8.4.2；`goto` 的限制见 6.8.6.1。为什么默认 fallthrough、为什么保留 `goto`，属于 feature 级历史，本书不展开；标注见 [SOURCES.md](../SOURCES.md)。
 
 下一节：`const`、`volatile`、`restrict`——三个限定符，三种“向编译器许的诺”。

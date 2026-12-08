@@ -8,6 +8,7 @@
 
 ## 0 机器基础
 
+- [x] 为什么是 C：其他方案的非通用性 — `why-c-alternatives.md`
 - [x] 二进制：字节、地址、小端 — `ch01-binary.md`
 - [x] 汇编：寄存器、指令、宽度、栈、调用、浮点 — `ch02-assembly.md`
 - [x] 汇编里的子程序：重复代码逼出来的抽象 — `ch02-subroutines.md`
