@@ -131,7 +131,7 @@ C 还有 `setjmp`/`longjmp`：一种跨函数的非局部跳转，常用于错�
 - B：`switch (op)`，`op = 2` 走 `case 2`，返回 3。
 - C：`switch (code)`，`code = 1` 返回 5，`default` 返回 9。
 
-Stage 09 的完整代码在 [`stages/09-control`](../samples/ch3/stages/09-control/)，退出码 `3/3/5`。
+Stage 09 的完整代码在 [`stages/09-control`](../../samples/ch3/stages/09-control/)，退出码 `3/3/5`。
 
 ## 压缩了什么
 

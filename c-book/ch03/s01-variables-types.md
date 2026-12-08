@@ -184,7 +184,7 @@ C 用 `int c; char ch; int x = ch;` 把这四件事压成一个声明：名字�
 
 `WordCount`/`Parser`/`Table` 的 68/24/16 字节是后面结构体阶段才出现的；这里先不引入。
 
-Stage 01 的完整代码在 [`stages/01-vars`](../samples/ch3/stages/01-vars/)，用退出码验证（`3/3/20`）。
+Stage 01 的完整代码在 [`stages/01-vars`](../../samples/ch3/stages/01-vars/)，用退出码验证（`3/3/20`）。
 
 ## 设计取舍（标准 + 推断）
 

@@ -158,7 +158,7 @@ C 把表达式拿过来，但保留了两条缝：
 - C：`return data[r * 3 + c];`——行主序的下标表达式；`r*3+c` 是 `int` 乘法/加法。
 - A：`return n > 0 ? n : 0;`——比较 + 三目；`n` 是循环数出来的长度。
 
-Stage 02 的完整代码在 [`stages/02-expr`](../samples/ch3/stages/02-expr/)，用退出码验证（`3/9/5`）。
+Stage 02 的完整代码在 [`stages/02-expr`](../../samples/ch3/stages/02-expr/)，用退出码验证（`3/9/5`）。
 
 ## 设计取舍（标准 + 推断）
 

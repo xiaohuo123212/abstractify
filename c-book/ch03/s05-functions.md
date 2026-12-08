@@ -138,7 +138,7 @@ qsort(freq, (size_t)n, sizeof(WordCount), by_count);
 - B：`int eval(int a,int b,int c)` 做检查 + 循环，`main` 调它（9）。
 - C：`int at(const int* data,int rows,int cols,int r,int c)` 做检查 + 地址，`main` 调它（5）。
 
-Stage 05 的完整代码在 [`stages/05-func`](../samples/ch3/stages/05-func/)，用退出码验证（`3/9/5`）。
+Stage 05 的完整代码在 [`stages/05-func`](../../samples/ch3/stages/05-func/)，用退出码验证（`3/9/5`）。
 
 ## 压缩了什么
 

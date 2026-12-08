@@ -103,7 +103,7 @@ C 的二维数组是**行主序、0 开始**：`m[i][j]` 的地址是 `base + (i
 - B：`int ops[3] = {1,2,3}`，把操作数放进数组，再交给 `eval`（9）。
 - C：`int data[2][3]`，用二维数组取 `data[1][1]`（5）。
 
-Stage 06 的完整代码在 [`stages/06-array`](../samples/ch3/stages/06-array/)，用退出码验证（`3/9/5`）。
+Stage 06 的完整代码在 [`stages/06-array`](../../samples/ch3/stages/06-array/)，用退出码验证（`3/9/5`）。
 
 ## 压缩了什么
 

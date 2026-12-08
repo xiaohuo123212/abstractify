@@ -39,6 +39,7 @@
 - 内容：类/对象模型、RAII、拷贝/移动、模板、异常、RTTI、STL。
 - 边界：默认读者读过《C 的边界》；不重教 C；不讲 Rust/Java/Python。
 - 关系：C 的继承者；不是严格超集。
+- 样章：[cpp/cpp.md](../cpp/cpp.md)（lambda，N1968/N2550）。
 
 ## 核心四：《C 与 Rust：UB 的两种态度》
 

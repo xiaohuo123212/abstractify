@@ -154,7 +154,7 @@ C 隐去了：0 在哪里、什么时候补、长度怎么算、循环怎么写�
 - B：`struct Expr { int a,b,c; }`，`eval` 接收结构体，算 `(a+b)*c`（9）。
 - C：`struct Table { int* data; int rows; int cols; }`，`at` 接收表，取 `t.data[1*3+1]`（5）。
 
-Stage 07 的完整代码在 [`stages/07-struct`](../samples/ch3/stages/07-struct/)，用退出码验证（`3/9/5`）。最终版（`samples/ch3/`）是 stage 08，不在这里摆。
+Stage 07 的完整代码在 [`stages/07-struct`](../../samples/ch3/stages/07-struct/)，用退出码验证（`3/9/5`）。最终版（`samples/ch3/`）是 stage 08，不在这里摆。
 
 ## 压缩了什么
 

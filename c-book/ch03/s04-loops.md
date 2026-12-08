@@ -116,7 +116,7 @@ do { ... } while (x != 0);               /* 先做一次，再看条件 */
 - B：用 `for` 把 `(a+b)` 累加 `c` 次（还是 9）。
 - C：用 `for` 累加行偏移 `r*3`，再加列 `c`（还是 5）。
 
-Stage 04 的完整代码在 [`stages/04-loop`](../samples/ch3/stages/04-loop/)，用退出码验证（`3/9/5`）。
+Stage 04 的完整代码在 [`stages/04-loop`](../../samples/ch3/stages/04-loop/)，用退出码验证（`3/9/5`）。
 
 ## 压缩了什么
 
