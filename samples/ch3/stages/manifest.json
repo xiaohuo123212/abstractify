@@ -1,0 +1,16 @@
+{
+  "programs": ["a_text", "b_eval", "c_table"],
+  "rule": "Each stage is a rewrite, not an append. Record deleted/added/net lines. Net lines must not monotonically grow.",
+  "stages": [
+    {"id": "00-asm", "title": "assembly only", "dir": "00-asm", "status": "done/tested"},
+    {"id": "01-vars", "title": "variables and types", "dir": "01-vars", "status": "done/tested"},
+    {"id": "02-expr", "title": "expressions", "dir": "02-expr", "status": "done/tested"},
+    {"id": "03-if", "status": "done/tested", "title": "if/else", "dir": "03-if"},
+    {"id": "04-loop", "status": "done/tested", "title": "loops", "dir": "04-loop"},
+    {"id": "05-func", "status": "done/tested", "title": "functions", "dir": "05-func"},
+    {"id": "06-array", "status": "done/tested", "title": "arrays", "dir": "06-array"},
+    {"id": "07-struct", "status": "done/tested", "title": "structs and strings", "dir": "07-struct"},
+    {"id": "08-lib", "title": "library calls", "dir": "08-lib", "status": "current-final"},
+    {"id": "09-control", "title": "switch and goto", "dir": "09-control", "status": "done/tested"}
+  ]
+}

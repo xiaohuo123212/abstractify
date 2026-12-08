@@ -1,0 +1,17 @@
+title: Abstractify
+description: 从汇编到 C 的压缩之书
+theme: minima
+markdown: kramdown
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+  - jekyll-default-layout
+  - jekyll-titles-from-headings
+relative_links:
+  enabled: true
+  collections: true
+exclude:
+  - archive
+  - Gemfile
+  - Gemfile.lock
+  - node_modules

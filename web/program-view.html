@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program View — A/B/C stages</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#2a2f3a; --text:#e6e6e6; --muted:#9aa4b2; --accent:#7cc4ff; --add:#1f6f43; --del:#7a2b2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding:18px 22px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 4px; font-size:18px; font-weight:600; }
+  .sub { color:var(--muted); font-size:13px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:18px 22px 40px; }
+  .tabs, .stages { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 12px; cursor:pointer; font:inherit; }
+  button:hover { border-color:#3b4350; }
+  button.active { border-color:var(--accent); color:var(--accent); }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .panel-head { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line); color:var(--muted); font-size:12px; }
+  pre { margin:0; padding:14px 16px; overflow:auto; font:13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size:4; }
+  .diff { padding:8px 0; font:13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .diff div { padding:1px 16px; white-space:pre; }
+  .diff .add { background:var(--add); }
+  .diff .del { background:var(--del); }
+  .diff .ctx { color:var(--muted); }
+  .note { color:var(--muted); font-size:13px; margin:8px 0 0; }
+  .pill { border:1px solid var(--line); border-radius:999px; padding:2px 8px; font-size:12px; color:var(--muted); }
+  .err { color:#ffb4b4; padding:14px 16px; }
+  .empty { padding:14px 16px; color:var(--muted); }
+  @media (max-width:600px) { .wrap { padding:14px; } pre { font-size:12px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <h1>Program View</h1>
+    <div class="sub">A/B/C 的阶段：默认只显示当前阶段；Diff 看替换了什么；展开看当前阶段全文。</div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="row">
+    <div class="tabs" id="tabs"></div>
+    <span class="pill" id="status">loading…</span>
+  </div>
+  <div class="stages" id="stages"></div>
+  <div class="row" style="margin:10px 0">
+    <button id="diffBtn">Diff: 上一阶段 → 当前</button>
+    <button id="fullBtn">展开当前阶段全文</button>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <span id="fileLabel">—</span>
+      <span id="netLabel"></span>
+    </div>
+    <div id="view"><div class="err">正在加载 stage 文件…</div></div>
+  </div>
+  <p class="note">已内嵌 stage 数据（<code>program-view-data.js</code>），可以直接用 <code>file://</code> 打开；若数据缺失才回退到 <code>fetch</code>（那时需要 HTTP）。</p>
+</div>
+
+<script src="program-view-data.js"></script>
+<script>
+const PROGRAMS = {
+  a_text: "A 文本",
+  b_eval: "B 求值",
+  c_table: "C 表格"
+};
+const FINAL_STAGE = { id: "08-lib", dir: null, title: "08 库", status: "current-final" };
+let programs = Object.keys(PROGRAMS);
+let stages = [];
+let program = "a_text";
+let stageId = "00-asm";
+let diffMode = false;
+let expanded = false;
+const cache = new Map();
+const $ = (s) => document.querySelector(s);
+
+async function init() {
+  if (window.STAGE_META && window.STAGE_DATA) {
+    stages = window.STAGE_META;
+    stageId = stages[0].id;
+    renderTabs();
+    renderStages();
+    await render();
+    return;
+  }
+  const res = await fetch("../samples/ch3/stages/manifest.json");
+  if (!res.ok) throw new Error("manifest fetch failed: " + res.status);
+  const manifest = await res.json();
+  stages = manifest.stages.map(s => s.id === "08-lib" ? FINAL_STAGE : s);
+  stageId = stages[0].id;
+  renderTabs();
+  renderStages();
+  await render();
+}
+
+function stageById(id) { return stages.find(s => s.id === id); }
+function prevStage(id) {
+  const i = stages.findIndex(s => s.id === id);
+  return i > 0 ? stages[i - 1] : null;
+}
+function fileFor(stage) {
+  const ext = stage.id === "00-asm" ? ".s" : ".c";
+  if (stage.id === "08-lib") return `../samples/ch3/${program}${ext}`;
+  return `../samples/ch3/stages/${stage.dir}/${program}${ext}`;
+}
+async function loadCode(stage) {
+  if (window.STAGE_DATA && window.STAGE_DATA[stage.id] && window.STAGE_DATA[stage.id][program] != null)
+    return window.STAGE_DATA[stage.id][program];
+  const path = fileFor(stage);
+  if (cache.has(path)) return cache.get(path);
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`fetch ${path}: ${res.status}`);
+  const text = await res.text();
+  cache.set(path, text);
+  return text;
+}
+
+function renderTabs() {
+  $("#tabs").innerHTML = "";
+  for (const key of programs) {
+    const b = document.createElement("button");
+    b.textContent = PROGRAMS[key];
+    b.className = key === program ? "active" : "";
+    b.onclick = () => { program = key; render(); };
+    $("#tabs").appendChild(b);
+  }
+}
+function renderStages() {
+  $("#stages").innerHTML = "";
+  for (const s of stages) {
+    const b = document.createElement("button");
+    b.textContent = s.title || s.id;
+    b.className = s.id === stageId ? "active" : "";
+    b.onclick = () => { stageId = s.id; render(); };
+    $("#stages").appendChild(b);
+  }
+}
+
+function lcsDiff(a, b) {
+  const A = a.split("\n"), B = b.split("\n");
+  const dp = Array.from({length: A.length + 1}, () => new Array(B.length + 1).fill(0));
+  for (let i = A.length - 1; i >= 0; --i)
+    for (let j = B.length - 1; j >= 0; --j)
+      dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  while (i < A.length && j < B.length) {
+    if (A[i] === B[j]) { out.push(["ctx", A[i]]); ++i; ++j; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push(["del", A[i]]); ++i; }
+    else { out.push(["add", B[j]]); ++j; }
+  }
+  while (i < A.length) out.push(["del", A[i++]]);
+  while (j < B.length) out.push(["add", B[j++]]);
+  return out;
+}
+
+async function render() {
+  renderTabs(); renderStages();
+  const stage = stageById(stageId);
+  $("#status").textContent = `${program} · ${stage.id}`;
+  $("#fileLabel").textContent = fileFor(stage).split("/").pop();
+  $("#view").innerHTML = "";
+  try {
+    const cur = await loadCode(stage);
+    if (diffMode) {
+      const prev = prevStage(stageId);
+      if (!prev) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "stage 00 没有上一阶段，无法做行级 diff。";
+        $("#view").appendChild(empty);
+        $("#netLabel").textContent = "—";
+        return;
+      }
+      if (prev.id === "00-asm" || stage.id === "00-asm") {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "stage 00 是汇编、stage 01 是 C；跨语言重写，行级 diff 没有意义。看「展开全文」对比两边的结构。";
+        $("#view").appendChild(empty);
+        $("#netLabel").textContent = "跨语言，不 diff";
+        return;
+      }
+      const old = await loadCode(prev);
+      const rows = lcsDiff(old, cur);
+      const box = document.createElement("div");
+      box.className = "diff";
+      let adds = 0, dels = 0, ctx = 0;
+      for (const [kind, line] of rows) {
+        if (kind === "add") adds++;
+        else if (kind === "del") dels++;
+        else ctx++;
+        const d = document.createElement("div");
+        d.className = kind;
+        d.textContent = (kind === "add" ? "+ " : kind === "del" ? "- " : "  ") + line;
+        box.appendChild(d);
+      }
+      if (ctx === 0) {
+        const note = document.createElement("div");
+        note.className = "empty";
+        note.textContent = "本阶段是整体重写：旧代码全部被替换，所以没有上下文行；红/绿不是 bug。";
+        $("#view").appendChild(note);
+      }
+      $("#view").appendChild(box);
+      $("#netLabel").textContent = `ctx ${ctx} · -${dels} · +${adds}`;
+    } else {
+      const pre = document.createElement("pre");
+      const lines = cur.split("\n");
+      pre.textContent = expanded ? cur : lines.slice(0, 20).join("\n");
+      $("#view").appendChild(pre);
+      $("#netLabel").textContent = `${lines.length} 行` + (lines.length > 20 && !expanded ? "（已截断）" : "");
+    }
+  } catch (e) {
+    $("#view").innerHTML = `<div class="err">${e.message}<br>请从仓库根目录用 HTTP 打开。</div>`;
+  }
+}
+
+$("#diffBtn").onclick = () => { diffMode = !diffMode; $("#diffBtn").classList.toggle("active", diffMode); render(); };
+$("#fullBtn").onclick = () => { expanded = !expanded; $("#fullBtn").classList.toggle("active", expanded); render(); };
+init().catch(e => { $("#view").innerHTML = `<div class="err">${e.message}</div>`; });
+</script>
+</body>
+</html>
