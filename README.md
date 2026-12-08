@@ -6,9 +6,12 @@
 
 - 在线阅读（GitHub Pages）：`https://<user>.github.io/abstractify/`
 - 书稿入口：[index.md](index.md)
-- 为什么是 C：[why-c-alternatives.md](why-c-alternatives.md)
+- C 的边界：[why-c-alternatives.md](why-c-alternatives.md)
 - 丛书结构：[SERIES.md](SERIES.md)
+- 自顶向下大纲：[DESIGN-BOOK.md](DESIGN-BOOK.md)
 - 来源与标注：[SOURCES.md](SOURCES.md)
+- 实验册：[LABS.md](LABS.md)
+- AI 助教：[AI-COMPANION.md](AI-COMPANION.md)
 - 程序面板：[web/program-view.html](web/program-view.html)
 - 部署步骤：[DEPLOY.md](DEPLOY.md)
 

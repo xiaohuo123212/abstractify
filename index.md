@@ -10,7 +10,8 @@ title: Abstractify
 
 ## 读
 
-- [为什么是 C：其他方案为什么不够通用](why-c-alternatives.md)
+- [先设计，再实现：从需求到架构](DESIGN-BOOK.md)（大纲）
+- [C 的边界：其他方案为什么不够通用](why-c-alternatives.md)
 - [第一章 二进制](ch01-binary.md)
 - [第二章 汇编](ch02-assembly.md)
   - [汇编里的子程序](ch02-subroutines.md)
@@ -27,6 +28,11 @@ title: Abstractify
 - [程序面板：Stage 00–09](web/program-view.html)
 - [阶段说明](samples/ch3/stages/README.md)
 - [正文 → 阶段映射](samples/ch3/stages/MAPPING.md)
+
+## 实验与 AI
+
+- [实验册](LABS.md)：从 objdump 到 allocator，8 个可验证实验。
+- [AI 助教](AI-COMPANION.md)：提示阶梯、代码 review、反例生成、设计评审。
 
 ## 计划与状态
 

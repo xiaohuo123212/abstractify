@@ -4,7 +4,7 @@
 > v1 的问题是只排了语法，没有把对象模型、链接、UB、重载解析、模板推导、异常展开这些“语言特性”排进去；v2 补上。
 > C 目标 C17（C23 差异只提）；C++ 目标 C++23。
 
-## 第零章 为什么是 C（`why-c-alternatives.md`）
+## 第零章 C 的边界（`why-c-alternatives.md`）
 
 - 0.1 C 的生态位：裸机、无强制运行时、分别编译/稳定 ABI、可实现其他语言。
 - 0.2 替代方案的非通用性：汇编、Fortran、Lisp、Pascal/Ada、Java、Python；Rust 是“另一种通用”，C++ 是继承。
