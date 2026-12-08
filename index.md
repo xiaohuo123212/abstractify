@@ -31,7 +31,7 @@ title: Abstractify
 
 ## 实验与 AI
 
-- [实验册](LABS.md)：从 objdump 到 allocator，8 个可验证实验。
+- [实验册](LABS.md)：9 个 stage 实验 + UB/库函数边栏。
 - [AI 助教](AI-COMPANION.md)：提示阶梯、代码 review、反例生成、设计评审。
 
 ## 计划与状态
