@@ -66,6 +66,7 @@ https://<user>.github.io/abstractify/
 
 根目录的 `_config.yml` 负责：
 
+- `baseurl: "/abstractify"`：项目页路径；如果仓库名不叫 `abstractify`，改成 `/<repo>`；如果是 `<user>.github.io` 仓库，改成空字符串；
 - `theme: minima`：默认主题；
 - `jekyll-optional-front-matter`：让没有 front matter 的 `.md` 也能被渲染；
 - `jekyll-relative-links`：把 `.md` 链接改写成 `.html`；

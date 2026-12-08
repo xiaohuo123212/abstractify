@@ -1,5 +1,6 @@
 title: Abstractify
 description: 从汇编到 C 的压缩之书
+baseurl: "/abstractify"
 theme: minima
 markdown: kramdown
 plugins:
