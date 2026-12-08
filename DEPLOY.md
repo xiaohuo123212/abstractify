@@ -1,7 +1,7 @@
 # 部署到 GitHub Pages
 
 > 目标：把 Markdown 书稿和 `web/program-view.html` 放到 GitHub Pages。
-> 当前目录不是 git 仓库；`gh` 命令也没安装。用网页建仓库 + git push 最省事。
+> 当前目录已经 `git init` 并提交到 `main`；`gh` 命令没安装。剩下的是：建空仓库、加 remote、push、开 Pages。
 
 ## 1. 建一个空仓库
 
@@ -18,16 +18,19 @@
 https://github.com/<user>/abstractify.git
 ```
 
-## 2. 本地初始化并推送
+## 2. 本地加 remote 并推送
 
-在仓库根目录执行：
+当前仓库已有 root commit（`Initial abstractify draft`），分支是 `main`。只需：
 
 ```sh
-git init
-git add .
-git commit -m "Initial abstractify draft"
-git branch -M main
 git remote add origin https://github.com/<user>/abstractify.git
+git push -u origin main
+```
+
+如果已经加过 remote，用：
+
+```sh
+git remote set-url origin https://github.com/<user>/abstractify.git
 git push -u origin main
 ```
 
