@@ -19,7 +19,7 @@ title: Abstractify
   - [汇编里的子程序](c-book/ch02-subroutines.md)
   - [数据指示符](c-book/ch02-data-directives.md)
   - [汇编宏](c-book/ch02-macros.md)
-- [第三章 C](c-book/ch03/README.md)
+- [第三章 C](c-book/ch03/)
 - [插页：字节为什么是 8 位](c-book/sidebar-byte-8-bits.md)
 - [插页：一条指令的一生](c-book/sidebar-instruction-life.md)
 
@@ -33,8 +33,8 @@ title: Abstractify
 三个贯穿程序 A/B/C 按阶段长大：
 
 - [程序面板：Stage 00–09](web/program-view.html)
-- [阶段说明](samples/ch3/stages/README.md)
-- [正文 → 阶段映射](samples/ch3/stages/MAPPING.md)
+- [阶段说明](samples/ch3/stages/)
+- [正文 → 阶段映射](samples/ch3/stages/MAPPING.html)
 
 ## 实验与 AI
 
